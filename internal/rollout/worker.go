@@ -21,7 +21,7 @@ func RunSteps(ctx context.Context, attempts int, backoff time.Duration, step fun
 			return nil
 		}
 		if attempt < attempts {
-			if err := WaitBackoff(ctx, backoff); err != nil {
+			if err := WaitBackoff(ctx, backoff, true); err != nil {
 				return err
 			}
 		}

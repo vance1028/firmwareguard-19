@@ -142,7 +142,7 @@ func (c *FirmwareControl) RunDownload(ctx context.Context, timeout time.Duration
 }
 
 func (c *FirmwareControl) WaitRetry(ctx context.Context, delay time.Duration) error {
-	return rollout.WaitBackoff(ctx, delay)
+	return rollout.WaitBackoff(ctx, delay, false)
 }
 
 func (c *FirmwareControl) SnapshotArtifact(id string) (rollout.Artifact, bool) {

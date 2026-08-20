@@ -7,9 +7,13 @@ import (
 	"time"
 )
 
-func WaitBackoff(ctx context.Context, delay time.Duration) error {
+func WaitBackoff(ctx context.Context, delay time.Duration, honorCancellation bool) error {
 	timer := time.NewTimer(delay)
 	defer timer.Stop()
+	if !honorCancellation {
+		<-timer.C
+		return nil
+	}
 	select {
 	case <-ctx.Done():
 		return ctx.Err()
